@@ -3,10 +3,14 @@ import json
 import os
 from pathlib import Path
 
-APP_DATA = Path.home() / "Library" / "Application Support" / "TODO-App"
+if os.name == "nt":
+    APP_DATA = Path(os.environ.get("APPDATA") or Path.home()) / "TODO-App"
+else:
+    APP_DATA = Path.home() / "Library" / "Application Support" / "TODO-App"
 APP_DATA.mkdir(parents=True, exist_ok=True)
 
 DATA_FILE = APP_DATA / "data.json"
+CLEAR_COMMAND = "cls" if os.name == "nt" else "clear"
 
 
 class TODO_App:
@@ -130,31 +134,31 @@ class TODO_App:
 
                 match self.user_input:
                     case 0:
-                        os.system('clear')
+                        os.system(CLEAR_COMMAND)
                         self.print_tasks()
 
                     case 1:
-                        os.system('clear')
+                        os.system(CLEAR_COMMAND)
                         self.add_task()
 
                     case 2:
-                        os.system('clear')
+                        os.system(CLEAR_COMMAND)
                         self.mark_as_complete()
 
                     case 3:
-                        os.system('clear')
+                        os.system(CLEAR_COMMAND)
                         self.remove_task()
 
                     case 4:
-                        os.system('clear')
+                        os.system(CLEAR_COMMAND)
                         self.running = False
 
                     case _:
-                        os.system('clear')
+                        os.system(CLEAR_COMMAND)
                         print('Enter A Valid Input')
 
             except ValueError:
-                os.system('clear')
+                os.system(CLEAR_COMMAND)
                 print('Enter A Valid Number')
 
 

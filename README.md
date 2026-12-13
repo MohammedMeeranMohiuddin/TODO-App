@@ -2,7 +2,7 @@
 
 TODO App is a small, terminal-based task list. Add tasks, mark them complete, and remove them when they are no longer needed. Your tasks are saved locally as JSON.
 
-The current release is **v1.0.0**.
+The latest release is available on the [Releases page](https://github.com/MohammedMeeranMohiuddin/TODO-App/releases).
 
 ## Features
 
@@ -10,7 +10,11 @@ The current release is **v1.0.0**.
 - Add tasks
 - Mark tasks as complete
 - Remove tasks
-- Save tasks between runs in `~/Library/Application Support/TODO-App/data.json`
+- Save tasks between runs locally as JSON
+
+## Install on Windows
+
+Download [TODO-App.exe](https://github.com/MohammedMeeranMohiuddin/TODO-App/releases/latest/download/TODO-App.exe) from the latest release and run it. Tasks are saved in `%APPDATA%\TODO-App\data.json`.
 
 ## Install on macOS
 
@@ -38,4 +42,4 @@ The application uses only Python's standard library; no packages need to be inst
 
 ## Limitations and future plans
 
-This version is a command-line application rather than a graphical app. Tasks are stored locally for the current macOS user and are not synchronized between devices. The downloadable installer is for macOS; Windows support is a future goal, with no release date set.
+This version is a command-line application rather than a graphical app. Tasks are stored locally for the current user and are not synchronized between devices.
